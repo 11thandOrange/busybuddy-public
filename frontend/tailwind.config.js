@@ -4,22 +4,22 @@ export default {
   theme: {
     extend: {
       colors: {
-        bg: '#eef1f2',
-        ink: '#0b0b0b',
-        muted: '#5b5b5b',
-        card: '#ffffff',
-        line: '#e6e8ea',
-        accent: '#ff6a1a',
+        honey: '#F6B93B',
+        ink: '#1C1917',
+        cream: '#FBF7EC',
+        sand: '#F1E7CF',
+        card: '#FFFDF7',
+        accent: '#8A5300',
+        muted: '#57504A',
+        line: '#DDD2BA',
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
-        display: ['"Archivo Black"', 'sans-serif'],
+        display: ['"Space Grotesk"', 'Inter', 'sans-serif'],
       },
-      boxShadow: {
-        nav: '0 2px 20px rgba(0,0,0,0.04)',
-        device: '0 30px 60px rgba(0,0,0,0.25)',
-        card: '0 20px 40px rgba(0,0,0,0.08)',
-        blurb: '0 8px 20px rgba(0,0,0,0.04)',
+      borderRadius: {
+        button: '10px',
+        card: '20px',
       },
     },
   },

@@ -4,23 +4,16 @@ import { BLOG_POSTS } from '../data/blogPosts';
 
 export default function Blog() {
   return (
-    <Layout>
-      <div className="mx-auto max-w-5xl">
-        <h1 className="huge !text-[clamp(48px,9vw,110px)]">
-          BLOG<span className="slash">/</span>
-        </h1>
-        <p className="mt-4 max-w-xl text-lg text-muted">
-          Tactics, teardowns, and data from high-converting stores.
-        </p>
-
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
+    <Layout title="Blog" lead="Tactics, teardowns, and data from high-converting stores.">
+      <div className="mx-auto max-w-6xl">
+        <div className="grid gap-6 md:grid-cols-3">
           {BLOG_POSTS.map((p) => (
             <Link
               key={p.slug}
               to={`/blog/${p.slug}`}
-              className="flex flex-col rounded-2xl border border-line bg-white/90 p-6 transition-all hover:-translate-y-1 hover:shadow-card"
+              className="flex flex-col rounded-card bg-card p-6 transition-all"
             >
-              <span className="w-fit rounded-full bg-[#fff3ec] px-3 py-1 text-xs font-semibold text-accent">
+              <span className="w-fit rounded-full bg-sand px-3 py-1 text-xs font-semibold text-accent">
                 {p.tag}
               </span>
               <h3 className="mt-4 text-lg font-bold leading-snug">{p.title}</h3>

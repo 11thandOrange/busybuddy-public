@@ -33,7 +33,7 @@ const TIERS = [
       'Priority support',
     ],
     cta: 'Get Starter',
-    highlight: true,
+    highlight: false,
   },
   {
     name: 'Advanced',
@@ -42,43 +42,32 @@ const TIERS = [
     blurb: 'Every widget, running at the same time.',
     features: ['All 6 widgets enabled at once', 'Complete feature set', '24/7 support'],
     cta: 'Get Advanced',
-    highlight: false,
+    highlight: true,
   },
 ];
 
 export default function Pricing() {
   return (
-    <Layout>
+    <Layout title="Pricing" lead="Simple, transparent pricing. Cancel anytime from inside the app.">
       <div className="mx-auto max-w-6xl">
-        <h1 className="huge !text-[clamp(48px,9vw,110px)]">
-          PRICING<span className="slash">/</span>
-        </h1>
-        <p className="mt-4 max-w-xl text-lg text-muted">
-          Simple, transparent pricing. Cancel anytime from inside the app.
-        </p>
-
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-3">
           {TIERS.map((t) => (
             <div
               key={t.name}
-              className={`flex flex-col rounded-3xl border p-8 ${
-                t.highlight ? 'border-ink bg-ink text-white shadow-card' : 'border-line bg-white/90'
+              className={`flex flex-col rounded-card p-8 ${
+                t.highlight ? 'bg-ink text-cream' : 'bg-card'
               }`}
             >
-              <div className="text-sm font-semibold uppercase tracking-wide opacity-70">
-                {t.name}
-              </div>
-              <div className="mt-3 font-display text-5xl">
+              <h2 className={`text-2xl ${t.highlight ? 'text-honey' : 'text-accent'}`}>{t.name}</h2>
+              <div className="mt-3 font-display text-6xl font-bold">
                 {t.price}
-                <span className="text-lg opacity-60">{t.cadence}</span>
+                <span className="text-lg">{t.cadence}</span>
               </div>
-              <p className={`mt-2 text-sm ${t.highlight ? 'text-white/70' : 'text-muted'}`}>
-                {t.blurb}
-              </p>
-              <ul className="mt-6 flex flex-1 flex-col gap-3 text-sm">
+              <p className={`mt-2 ${t.highlight ? 'text-sand' : 'text-muted'}`}>{t.blurb}</p>
+              <ul className="mt-6 flex flex-1 flex-col gap-3">
                 {t.features.map((f) => (
                   <li key={f} className="flex items-center gap-2">
-                    <span className="text-accent">✓</span>
+                    <span className={t.highlight ? 'text-honey' : 'text-accent'}>✓</span>
                     {f}
                   </li>
                 ))}
@@ -87,9 +76,7 @@ export default function Pricing() {
                 href={SHOPIFY_APP_STORE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`mt-8 rounded-full px-6 py-3 text-center text-sm font-semibold ${
-                  t.highlight ? 'bg-accent text-white' : 'bg-ink text-white'
-                }`}
+                className={`button mt-8 ${t.highlight ? '!bg-honey !text-ink' : ''}`}
               >
                 {t.cta}
               </a>

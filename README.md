@@ -28,12 +28,12 @@ npm-workspaces monorepo with a shared types package.
 
 ## Stack
 
-| Layer    | Tech                                                              |
-| -------- | ----------------------------------------------------------------- |
-| Frontend | React 18, TypeScript, Vite 6, Tailwind CSS 3, React Router 6      |
-| Backend  | Node 20+, Express 4, TypeScript, Zod (validation)                 |
-| Shared   | TypeScript package with API contract + widget catalog types       |
-| Tooling  | npm workspaces, ESLint 9 (flat config), Prettier, `tsx` (dev)     |
+| Layer    | Tech                                                          |
+| -------- | ------------------------------------------------------------- |
+| Frontend | React 18, TypeScript, Vite 6, Tailwind CSS 3, React Router 6  |
+| Backend  | Node 20+, Express 4, TypeScript, Zod (validation)             |
+| Shared   | TypeScript package with API contract + widget catalog types   |
+| Tooling  | npm workspaces, ESLint 9 (flat config), Prettier, `tsx` (dev) |
 
 ## Repository layout
 
@@ -98,28 +98,28 @@ during development.
 
 See [`.env.example`](./.env.example). All are optional — defaults work out of the box.
 
-| Variable            | Default                  | Used by  | Description                                   |
-| ------------------- | ------------------------ | -------- | --------------------------------------------- |
-| `PORT`              | `3001`                   | backend  | API listen port                               |
-| `CORS_ORIGIN`       | `http://localhost:5173`  | backend  | Comma-separated allowed origins               |
-| `DATA_DIR`          | `backend/data`           | backend  | Directory for the JSON datastore              |
-| `VITE_API_BASE_URL` | _(empty → dev proxy)_    | frontend | Absolute API base URL for production frontend |
+| Variable            | Default                 | Used by  | Description                                   |
+| ------------------- | ----------------------- | -------- | --------------------------------------------- |
+| `PORT`              | `3001`                  | backend  | API listen port                               |
+| `CORS_ORIGIN`       | `http://localhost:5173` | backend  | Comma-separated allowed origins               |
+| `DATA_DIR`          | `backend/data`          | backend  | Directory for the JSON datastore              |
+| `VITE_API_BASE_URL` | _(empty → dev proxy)_   | frontend | Absolute API base URL for production frontend |
 
 ## Scripts
 
 Run from the repo root:
 
-| Script                   | What it does                                              |
-| ------------------------ | -------------------------------------------------------- |
-| `npm run dev`            | Runs backend + frontend concurrently                     |
-| `npm run dev:backend`    | Backend only (`tsx watch`)                               |
-| `npm run dev:frontend`   | Frontend only (Vite)                                     |
-| `npm run build`          | Builds shared → backend → frontend                       |
-| `npm run build:shared`   | Compiles the shared types package                        |
-| `npm run typecheck`      | `tsc --noEmit` across all workspaces                     |
-| `npm run lint`           | ESLint across all workspaces                             |
-| `npm run format`         | Prettier write                                           |
-| `npm run format:check`   | Prettier check (CI-friendly)                             |
+| Script                 | What it does                         |
+| ---------------------- | ------------------------------------ |
+| `npm run dev`          | Runs backend + frontend concurrently |
+| `npm run dev:backend`  | Backend only (`tsx watch`)           |
+| `npm run dev:frontend` | Frontend only (Vite)                 |
+| `npm run build`        | Builds shared → backend → frontend   |
+| `npm run build:shared` | Compiles the shared types package    |
+| `npm run typecheck`    | `tsc --noEmit` across all workspaces |
+| `npm run lint`         | ESLint across all workspaces         |
+| `npm run format`       | Prettier write                       |
+| `npm run format:check` | Prettier check (CI-friendly)         |
 
 Backend production start: `npm run start --workspace backend` (after `npm run build`).
 
@@ -127,11 +127,11 @@ Backend production start: `npm run start --workspace backend` (after `npm run bu
 
 Base path: `/api`
 
-| Method | Path             | Description                                    |
-| ------ | ---------------- | ---------------------------------------------- |
-| `GET`  | `/api/health`    | Liveness + uptime + timestamp                  |
-| `GET`  | `/api/widgets`   | Widget catalog metadata (count + ids)          |
-| `POST` | `/api/waitlist`  | Validate + persist a waitlist / contact lead   |
+| Method | Path            | Description                                  |
+| ------ | --------------- | -------------------------------------------- |
+| `GET`  | `/api/health`   | Liveness + uptime + timestamp                |
+| `GET`  | `/api/widgets`  | Widget catalog metadata (count + ids)        |
+| `POST` | `/api/waitlist` | Validate + persist a waitlist / contact lead |
 
 **`POST /api/waitlist`** request body:
 
@@ -165,23 +165,22 @@ both sides, so the wire contract can't drift.
 The original mockup (`docs/mockup.html`) is a single-page hero with an interactive
 widget selector. Everything was ported to real React + routing:
 
-| Mockup element                              | Production implementation                                    |
-| ------------------------------------------- | ------------------------------------------------------------ |
-| Pill nav + logo + "Get Started" CTA         | `components/Nav.tsx` (React Router `NavLink`, mobile menu)    |
-| Huge `POWER/UP YOUR/STORE` hero type        | `pages/Home.tsx` with the `.huge` Archivo Black treatment    |
-| Center desktop + mobile device previews     | `components/DevicePreview.tsx`                                |
-| 3 floating blurbs that swap per widget      | `pages/Home.tsx` (driven by selected widget state)           |
-| 6 hover/click widget cards                  | `components/WidgetCard.tsx` — hover to preview, click to open |
-| Inline `<script>` widget data + `select()`  | `shared/src/widgets.ts` catalog + React state                |
-| "Explore Widgets" / "Get Started" buttons   | Wired to real routes (`/widgets`, `/get-started`)            |
-| _(new)_ full pages behind every nav link    | Widgets, Pricing, Docs, Blog, Get Started, 404               |
-| _(new)_ working lead form                   | `pages/GetStarted.tsx` → `POST /api/waitlist`                |
-| _(new)_ live API status widget              | `pages/Docs.tsx` → `GET /api/health`                         |
+| Mockup element                             | Production implementation                                     |
+| ------------------------------------------ | ------------------------------------------------------------- |
+| Pill nav + logo + "Get Started" CTA        | `components/Nav.tsx` (React Router `NavLink`, mobile menu)    |
+| Hero                                       | `pages/Home.tsx` + `components/Honeycomb.tsx`                 |
+| Center desktop + mobile device previews    | `components/DevicePreview.tsx`                                |
+| 3 blurbs that swap per widget              | `pages/Home.tsx` (driven by selected widget state)            |
+| 6 hover/click widget cards                 | `components/WidgetCard.tsx` — hover to preview, click to open |
+| Inline `<script>` widget data + `select()` | `shared/src/widgets.ts` catalog + React state                 |
+| "Explore Widgets" / "Get Started" buttons  | Wired to real routes (`/widgets`, `/get-started`)             |
+| _(new)_ full pages behind every nav link   | Widgets, Pricing, Docs, Blog, Get Started, 404                |
+| _(new)_ working lead form                  | `pages/GetStarted.tsx` → `POST /api/waitlist`                 |
+| _(new)_ live API status widget             | `pages/Docs.tsx` → `GET /api/health`                          |
 
-Theme colors (`--bg #eef1f2`, `--ink #0b0b0b`, accent `#ff6a1a`) and fonts
-(Inter + Archivo Black) are reproduced via Tailwind theme tokens and the Google
-Fonts link. The layout is art-directed (absolute) on `xl` screens to match the
-mockup and reflows to a responsive stacked layout below it.
+The visual design follows the BusyBuddy brand book, not the mockup:
+https://claude.ai/artifact/MRikHk44hG8T89v2CxJo6p. Its colors and fonts (Space
+Grotesk + Inter) are Tailwind theme tokens in `frontend/tailwind.config.js`.
 
 ## Data store
 
@@ -219,4 +218,7 @@ npm run build          # shared → backend → frontend
 - Rate-limiting / spam protection (e.g. hCaptcha) on `POST /api/waitlist`.
 - Real content for Docs/Blog (currently representative sample content) and
   authenticated merchant dashboard.
+
+```
+
 ```

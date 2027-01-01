@@ -35,8 +35,8 @@ export const WIDGETS: Widget[] = [
     id: 'announcement',
     name: 'Announcement Bar',
     short: 'Promo top bar',
-    color: '#ff6a1a',
-    tint: '#fff3ec',
+    color: '#8A5300',
+    tint: '#F1E7CF',
     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 11-5.8-1.6"/></svg>',
     blurbs: [
       {
@@ -58,8 +58,8 @@ export const WIDGETS: Widget[] = [
     id: 'inactive',
     name: 'Inactive Tab Message',
     short: 'Win-back tab title',
-    color: '#6d5cff',
-    tint: '#efedff',
+    color: '#8A5300',
+    tint: '#F1E7CF',
     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>',
     blurbs: [
       {
@@ -75,8 +75,8 @@ export const WIDGETS: Widget[] = [
     id: 'bundle',
     name: 'Bundle Discounts',
     short: 'Auto product bundles',
-    color: '#2f6bff',
-    tint: '#eaf0ff',
+    color: '#8A5300',
+    tint: '#F1E7CF',
     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/></svg>',
     blurbs: [
       {
@@ -92,8 +92,8 @@ export const WIDGETS: Widget[] = [
     id: 'bogo',
     name: 'Buy One Get One',
     short: 'BOGO deals & gifts',
-    color: '#1fbf6a',
-    tint: '#e7f8ee',
+    color: '#8A5300',
+    tint: '#F1E7CF',
     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg>',
     blurbs: [
       {
@@ -112,8 +112,8 @@ export const WIDGETS: Widget[] = [
     id: 'volume',
     name: 'Volume Discounts',
     short: 'Qty-based pricing',
-    color: '#ef2f6a',
-    tint: '#fde8ef',
+    color: '#8A5300',
+    tint: '#F1E7CF',
     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
     blurbs: [
       {
@@ -129,8 +129,8 @@ export const WIDGETS: Widget[] = [
     id: 'mixmatch',
     name: 'Mix & Match',
     short: 'Custom bundles',
-    color: '#9b3cff',
-    tint: '#f2e8ff',
+    color: '#8A5300',
+    tint: '#F1E7CF',
     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>',
     blurbs: [
       {

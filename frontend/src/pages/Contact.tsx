@@ -53,7 +53,7 @@ export default function Contact() {
     return (
       <Layout>
         <div className="mx-auto max-w-xl text-center">
-          <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-[#e7f8ee] text-3xl">
+          <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-honey text-3xl">
             ✓
           </div>
           <h1 className="font-display text-4xl">Message sent!</h1>
@@ -73,7 +73,7 @@ export default function Contact() {
                 message: '',
               });
             }}
-            className="mt-8 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-white"
+            className="mt-8 button"
           >
             Submit another
           </button>
@@ -83,16 +83,11 @@ export default function Contact() {
   }
 
   return (
-    <Layout>
+    <Layout
+      title="Contact"
+      lead="Questions about BusyBuddy, a widget, or your plan? Tell us a bit about your store and we'll get back to you."
+    >
       <div className="mx-auto max-w-xl">
-        <h1 className="huge !text-[clamp(44px,8vw,96px)]">
-          CONTACT<span className="slash">/</span>
-        </h1>
-        <p className="mt-4 text-lg text-muted">
-          Questions about BusyBuddy, a widget, or your plan? Tell us a bit about your store and
-          we'll get back to you.
-        </p>
-
         <form onSubmit={onSubmit} className="mt-8 flex flex-col gap-5" noValidate>
           <Field label="Name" error={fieldErrors.name}>
             <input
@@ -151,15 +146,13 @@ export default function Contact() {
           </Field>
 
           {serverError && !Object.keys(fieldErrors).length && (
-            <p className="rounded-lg bg-[#fde8ef] px-4 py-3 text-sm text-[#ef2f6a]">
-              {serverError}
-            </p>
+            <p className="rounded-lg bg-sand px-4 py-3 text-sm text-[#B42318]">{serverError}</p>
           )}
 
           <button
             type="submit"
             disabled={status === 'submitting'}
-            className="rounded-full bg-ink px-6 py-4 text-base font-semibold text-white disabled:opacity-50"
+            className="button disabled:opacity-50"
           >
             {status === 'submitting' ? 'Sending…' : 'Send message'}
           </button>
@@ -182,7 +175,7 @@ function Field({
     <label className="flex flex-col gap-2">
       <span className="text-sm font-semibold">{label}</span>
       {children}
-      {error && <span className="text-xs text-[#ef2f6a]">{error}</span>}
+      {error && <span className="text-xs text-[#B42318]">{error}</span>}
     </label>
   );
 }
