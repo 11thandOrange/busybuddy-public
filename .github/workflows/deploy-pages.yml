@@ -37,9 +37,14 @@ jobs:
       - name: Build shared package
         run: npm run build:shared
 
+      - name: Read the site's Pages address
+        id: pages
+        uses: actions/configure-pages@v4
+
       - name: Build frontend
         env:
-          VITE_BASE_PATH: /${{ github.event.repository.name }}/
+          # "" on the custom domain (getbusybuddy.com), "/<repo>" on github.io.
+          VITE_BASE_PATH: ${{ steps.pages.outputs.base_path }}/
         run: npm run build:frontend
 
       # GitHub Pages has no server-side rewrites, so a deep link / refresh on
@@ -48,8 +53,6 @@ jobs:
       # which then renders the right route client-side.
       - name: Add SPA fallback for client-side routing
         run: cp frontend/dist/index.html frontend/dist/404.html
-
-      - uses: actions/configure-pages@v4
 
       - uses: actions/upload-pages-artifact@v3
         with:

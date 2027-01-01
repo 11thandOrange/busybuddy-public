@@ -383,7 +383,7 @@ export function DevicePreview({ widget }: { widget: Widget }) {
   return (
     <div className="flex w-full items-end justify-center gap-5">
       {/* Desktop */}
-      <div className="flex-1 rounded-[14px] bg-ink p-[10px_10px_12px] shadow-device">
+      <div className="flex-1 rounded-[14px] bg-ink p-[10px_10px_12px]">
         <div className="flex gap-[5px] p-[4px_6px_8px]">
           <span className="h-2 w-2 rounded-full bg-[#ff5f57]" />
           <span className="h-2 w-2 rounded-full bg-[#febc2e]" />
@@ -395,7 +395,7 @@ export function DevicePreview({ widget }: { widget: Widget }) {
       </div>
 
       {/* Mobile */}
-      <div className="w-[130px] rounded-[22px] bg-ink p-2 shadow-device">
+      <div className="w-[130px] rounded-[22px] bg-ink p-2">
         <div className="relative aspect-[9/19] overflow-hidden rounded-2xl bg-white">
           <WidgetScreen widget={widget} isMobile={true} />
         </div>

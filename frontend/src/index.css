@@ -3,15 +3,10 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --wcolor: #ff6a1a;
-    --wtint: #fff3ec;
-  }
-
   html,
   body,
   #root {
-    background: theme('colors.bg');
+    background: theme('colors.cream');
     color: theme('colors.ink');
     min-height: 100vh;
   }
@@ -20,63 +15,67 @@
     overflow-x: hidden;
     font-family: theme('fontFamily.sans');
   }
+
+  h1,
+  h2,
+  h3 {
+    font-family: theme('fontFamily.display');
+    font-weight: 700;
+  }
+
+  :focus-visible {
+    outline: 3px solid theme('colors.ink');
+    outline-offset: 3px;
+  }
 }
 
 @layer components {
-  /* Huge hero type — mirrors the mockup's Archivo Black display treatment. */
-  .huge {
-    font-family: theme('fontFamily.display');
-    font-size: clamp(80px, 13vw, 200px);
-    line-height: 0.88;
-    letter-spacing: -3px;
-    text-transform: uppercase;
-  }
-  .huge .slash {
-    color: #cfd3d5;
-    margin: 0 10px;
-    font-weight: 400;
+  .title {
+    font-size: clamp(38px, 5.5vw, 62px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
   }
 
-  /* Pill nav link */
+  .heading {
+    font-size: clamp(30px, 4.2vw, 48px);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+
+  .button {
+    display: inline-block;
+    border-radius: theme('borderRadius.button');
+    background: theme('colors.ink');
+    color: theme('colors.cream');
+    padding: 14px 26px;
+    font-weight: 600;
+    text-align: center;
+    transition: background 0.15s;
+  }
+  .button:hover {
+    background: theme('colors.accent');
+  }
+
   .nav-link {
-    padding: 8px 20px;
-    border-radius: 999px;
-    color: #333;
+    border-radius: theme('borderRadius.button');
+    padding: 8px 14px;
     font-weight: 500;
-    font-size: 14px;
-    transition: all 0.2s;
     white-space: nowrap;
   }
   .nav-link:hover,
   .nav-link.active {
-    background: theme('colors.ink');
-    color: #fff;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
   }
 
   .input {
     width: 100%;
-    border-radius: 12px;
-    border: 1px solid theme('colors.line');
-    background: #fff;
+    border-radius: theme('borderRadius.button');
+    border: 1px solid #8c8276;
+    background: theme('colors.card');
     padding: 12px 14px;
-    font-size: 15px;
+    font-size: 16px;
     color: theme('colors.ink');
-    outline: none;
-    transition: border-color 0.15s;
-  }
-  .input:focus {
-    border-color: theme('colors.ink');
-  }
-
-  .cta-arrow {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background: #fff;
-    color: theme('colors.ink');
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    margin-left: 4px;
   }
 }

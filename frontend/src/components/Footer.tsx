@@ -21,20 +21,18 @@ const COLUMNS = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-line bg-white/60">
-      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-8 px-6 py-12 md:grid-cols-4">
+    <footer className="bg-ink text-cream">
+      <div className="mx-auto grid max-w-[1200px] grid-cols-2 gap-8 px-6 py-12 md:grid-cols-4">
         <div className="col-span-2 md:col-span-2">
-          <div className="font-display text-[20px] tracking-[1px]">
-            BUSY<span className="text-accent">BUDDY</span>
-          </div>
-          <p className="mt-3 max-w-xs text-sm text-muted">
+          <div className="font-display text-2xl font-bold">🐝 BusyBuddy</div>
+          <p className="mt-3 max-w-xs text-sm text-sand">
             Six lightweight widgets that turn your storefront into a conversion machine — no code
             required.
           </p>
         </div>
         {COLUMNS.map((col) => (
           <div key={col.title}>
-            <h4 className="mb-3 text-sm font-bold">{col.title}</h4>
+            <h4 className="mb-3 text-sm font-bold text-honey">{col.title}</h4>
             <ul className="flex flex-col gap-2">
               {col.links.map((l) => (
                 <li key={l.to + l.label}>
@@ -43,12 +41,15 @@ export function Footer() {
                       href={l.to}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-sm text-muted transition-colors hover:text-ink"
+                      className="text-sm text-sand transition-colors hover:text-honey"
                     >
                       {l.label}
                     </a>
                   ) : (
-                    <Link to={l.to} className="text-sm text-muted transition-colors hover:text-ink">
+                    <Link
+                      to={l.to}
+                      className="text-sm text-sand transition-colors hover:text-honey"
+                    >
                       {l.label}
                     </Link>
                   )}
@@ -58,7 +59,7 @@ export function Footer() {
           </div>
         ))}
       </div>
-      <div className="border-t border-line px-6 py-5 text-center text-xs text-muted">
+      <div className="border-t border-[#3A3430] px-6 py-5 text-center text-xs text-sand">
         © {new Date().getFullYear()} BusyBuddy. All rights reserved.
       </div>
     </footer>

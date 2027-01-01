@@ -1,4 +1,4 @@
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import { useState } from 'react';
 import { SHOPIFY_APP_STORE_URL } from '../lib/constants';
 
@@ -11,16 +11,14 @@ const LINKS = [
 
 export function Nav() {
   const [open, setOpen] = useState(false);
-  const location = useLocation();
 
   return (
-    <header className="absolute left-0 right-0 top-[22px] z-20 flex items-center px-5 md:px-10">
-      <Link to="/" className="font-display text-[20px] tracking-[1px]">
-        BUSY<span className="text-accent">BUDDY</span>
+    <header className="relative z-20 mx-auto flex h-20 max-w-[1200px] items-center justify-between gap-4 px-6">
+      <Link to="/" className="font-display text-2xl font-bold">
+        🐝 BusyBuddy
       </Link>
 
-      {/* Desktop pill nav */}
-      <nav className="mx-auto hidden rounded-full bg-white p-[10px_12px] shadow-nav md:flex md:gap-1">
+      <nav className="hidden items-center gap-1 md:flex">
         {LINKS.map((l) => (
           <NavLink
             key={l.to}
@@ -31,24 +29,22 @@ export function Nav() {
             {l.label}
           </NavLink>
         ))}
+        <a
+          href={SHOPIFY_APP_STORE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="button ml-3 !px-5 !py-2.5"
+        >
+          Get Started
+        </a>
       </nav>
 
-      <a
-        href={SHOPIFY_APP_STORE_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="ml-auto hidden rounded-full bg-ink px-[22px] py-3 text-[14px] font-semibold text-white md:inline-block"
-      >
-        Get Started
-      </a>
-
-      {/* Mobile hamburger */}
       <button
         type="button"
         aria-label="Toggle navigation"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className="ml-auto rounded-full bg-white p-3 shadow-nav md:hidden"
+        className="rounded-button bg-ink p-3 text-cream md:hidden"
       >
         <svg
           width="20"
@@ -62,9 +58,8 @@ export function Nav() {
         </svg>
       </button>
 
-      {/* Mobile menu */}
       {open && (
-        <div className="absolute left-4 right-4 top-[70px] z-30 rounded-2xl bg-white p-3 shadow-card md:hidden">
+        <div className="absolute left-4 right-4 top-[76px] z-30 rounded-card bg-card p-4 md:hidden">
           <div className="flex flex-col gap-1">
             {LINKS.map((l) => (
               <NavLink
@@ -72,9 +67,7 @@ export function Nav() {
                 to={l.to}
                 end={l.to === '/'}
                 onClick={() => setOpen(false)}
-                className={({ isActive }) =>
-                  `nav-link text-center ${isActive || location.pathname === l.to ? 'active' : ''}`
-                }
+                className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
               >
                 {l.label}
               </NavLink>
@@ -84,7 +77,7 @@ export function Nav() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setOpen(false)}
-              className="mt-1 rounded-full bg-ink px-[22px] py-3 text-center text-[14px] font-semibold text-white"
+              className="button mt-2"
             >
               Get Started
             </a>
