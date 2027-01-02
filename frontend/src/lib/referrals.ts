@@ -191,6 +191,18 @@ export const settlePayout = (key: string, id: string, reference: string) =>
     body: JSON.stringify({ reference }),
   });
 
+/**
+ * Issues a partner a new dashboard token, invalidating the old one.
+ *
+ * The only recovery for a partner who lost theirs: a token is shown once and
+ * never stored readably.
+ */
+export const reissueToken = (key: string, code: string) =>
+  call<{ code: string; name: string; email: string; token: string }>(
+    `/${encodeURIComponent(code)}/reissue-token`,
+    { method: 'POST', headers: { 'x-api-key': key }, body: '{}' },
+  );
+
 export interface Settings {
   commission_percent: number;
   commission_months: number;

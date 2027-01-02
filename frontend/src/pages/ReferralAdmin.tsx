@@ -17,6 +17,7 @@ import {
   getDashboard,
   getPartnerDetail,
   getSettings,
+  reissueToken,
   runAccrual,
   saveSettings,
   settlePayout,
@@ -126,26 +127,26 @@ function SettingsCard({ apiKey }: { apiKey: string }) {
           </select>
         </Field>
 
-        <Field label="Payout mode">
+        <Field
+          label="Payout mode"
+          hint="Automatic sending needs a payment provider, which isn't built yet."
+        >
           <select
             value={settings.payout_mode}
             onChange={(e) => update('payout_mode', e.target.value)}
             className="input"
           >
             <option value="manual">Manual — generate, then I settle each one</option>
-            <option value="automatic">Automatic — generate and send</option>
           </select>
         </Field>
 
-        <Field label="Payout provider">
+        <Field label="Payout provider" hint="Stripe and PayPal are not wired up yet.">
           <select
             value={settings.payout_provider}
             onChange={(e) => update('payout_provider', e.target.value)}
             className="input"
           >
             <option value="manual">Manual</option>
-            <option value="stripe">Stripe</option>
-            <option value="paypal">PayPal</option>
           </select>
         </Field>
 
@@ -184,6 +185,25 @@ function PartnerDetail({
     commissions: Commission[];
     payouts: Payout[];
   } | null>(null);
+  const [newToken, setNewToken] = useState('');
+  const [tokenError, setTokenError] = useState('');
+
+  /**
+   * A partner who loses their token cannot be helped by looking it up - it
+   * is stored unreadable. This issues a new one, shown here once, which you
+   * then pass to them. The old one stops working immediately, so it also
+   * serves to cut off access.
+   */
+  const reissue = async () => {
+    if (!window.confirm(`Issue ${code} a new token? Their current one stops working immediately.`)) return;
+    setTokenError('');
+    try {
+      const result = await reissueToken(apiKey, code);
+      setNewToken(result.token);
+    } catch (e) {
+      setTokenError((e as Error).message);
+    }
+  };
 
   useEffect(() => {
     getPartnerDetail(apiKey, code, range.from, range.to)
@@ -193,9 +213,22 @@ function PartnerDetail({
 
   return (
     <Card title={`Partner ${code}`}>
-      <button type="button" className="button mb-5" onClick={onClose}>
-        Back to all partners
-      </button>
+      <div className="mb-5 flex flex-wrap gap-3">
+        <button type="button" className="button" onClick={onClose}>
+          Back to all partners
+        </button>
+        <button type="button" className="button" onClick={reissue}>
+          Issue a new dashboard token
+        </button>
+      </div>
+
+      <Notice>{tokenError}</Notice>
+      {newToken && (
+        <Notice tone="info">
+          New token for {code} — copy it now, it is not shown again:{' '}
+          <span className="font-mono break-all">{newToken}</span>
+        </Notice>
+      )}
 
       {!detail ? (
         <p className="text-muted">Loading…</p>
