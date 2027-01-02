@@ -282,13 +282,16 @@ function PartnerDetail({
   );
 }
 
-function SignIn({ onKey }: { onKey: (key: string) => void }) {
+function SignIn({ onKey, reason }: { onKey: (key: string) => void; reason?: string }) {
   const [key, setKey] = useState('');
 
   return (
     <Layout title="Referral admin">
       <div className="mx-auto max-w-md">
         <Card>
+          {/* Why the key was rejected. Without it a wrong key just clears
+              the field, which reads as the page being broken. */}
+          <Notice>{reason}</Notice>
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -316,7 +319,7 @@ function SignIn({ onKey }: { onKey: (key: string) => void }) {
   );
 }
 
-function Admin({ apiKey, onSignOut }: { apiKey: string; onSignOut: () => void }) {
+function Admin({ apiKey, onSignOut }: { apiKey: string; onSignOut: (reason?: string) => void }) {
   const [range, setRange] = useState({ from: '', to: '' });
   const [data, setData] = useState<{ totals: Totals; partners: AdminPartnerRow[] } | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
@@ -331,7 +334,8 @@ function Admin({ apiKey, onSignOut }: { apiKey: string; onSignOut: () => void })
     } catch (e) {
       const text = (e as Error).message;
       setError(text);
-      if (/Unauthorized/i.test(text)) onSignOut();
+      // Pass the message on, so the sign-in form can say why.
+      if (/Unauthorized/i.test(text)) onSignOut(text);
     }
   }, [apiKey, range.from, range.to, onSignOut]);
 
@@ -462,7 +466,7 @@ function Admin({ apiKey, onSignOut }: { apiKey: string; onSignOut: () => void })
         <SettingsCard apiKey={apiKey} />
 
         <p className="text-center">
-          <button type="button" className="button" onClick={onSignOut}>
+          <button type="button" className="button" onClick={() => onSignOut()}>
             Sign out
           </button>
         </p>
@@ -473,16 +477,23 @@ function Admin({ apiKey, onSignOut }: { apiKey: string; onSignOut: () => void })
 
 export default function ReferralAdmin() {
   const [apiKey, setApiKey] = useState(() => sessionStorage.getItem(KEY) ?? '');
+  const [reason, setReason] = useState('');
 
   const save = (value: string) => {
+    setReason('');
     sessionStorage.setItem(KEY, value);
     setApiKey(value);
   };
 
-  const signOut = useCallback(() => {
+  const signOut = useCallback((why?: string) => {
     sessionStorage.removeItem(KEY);
     setApiKey('');
+    setReason(why ?? '');
   }, []);
 
-  return apiKey ? <Admin apiKey={apiKey} onSignOut={signOut} /> : <SignIn onKey={save} />;
+  return apiKey ? (
+    <Admin apiKey={apiKey} onSignOut={signOut} />
+  ) : (
+    <SignIn onKey={save} reason={reason} />
+  );
 }
