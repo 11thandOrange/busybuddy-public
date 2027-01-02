@@ -33,3 +33,7 @@ yarn-error.log*
 # Vite / test cache
 .vite/
 coverage/
+
+# Playwright
+test-results/
+playwright-report/
